@@ -15,7 +15,7 @@ const NEW_RULES = [
 const FIXED_OR_CUSTOM = {
   // PROXY_GROUPS中url(测速地址)使用，也可以在PROXY_GROUPS中url后面单独自定义
   //FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
-  FIXED_TEST_URL: "http://cp.cloudflare.com/generate_204",
+  FIXED_TEST_URL: "https://cp.cloudflare.com/generate_204",
   // PROXY_GROUPS中interval(测速时长ms)使用，也可以在PROXY_GROUPS中interval后面单独自定义
   FIXED_INTERVAL: 3600
 };
