@@ -204,7 +204,7 @@ const main = (config) => {
       type: groupDef.type || "select",
       proxies,
     };
-    // url-test / fallback 附加 interval、url
+    // url-test / fallback 附加 interval、url、tolerance
     if (["url-test", "fallback"].includes(newGroup.type)) {
       if (typeof groupDef.interval === "number") {
         newGroup.interval = groupDef.interval;
