@@ -24,9 +24,16 @@ const PROXY_GROUPS = [
     name: "【日本-自动更新】",
     match: /(日本)/,
     // === 添加自动测速功能 START === 
-    interval: 3600, // 1小时测速一次
+    // ==================================== type: "url-test",节点延迟波动会换出口，容易断会话
     type: "url-test",
+    //  interval 探测周期
+    interval: 3600, // 1小时测速一次
+    //  url 探测地址
     url: "http://www.gstatic.com/generate_204",
+    // 【type: "url-test"】特定参数: tolerance（延迟容差ms，防抖动）
+    // 新测出的最快节点延迟，和当前正在使用节点的延迟做对比。
+    // 新最快节点延迟 ＜ 当前节点延迟，并且差值 ＞ tolerance → 才切换
+    tolerance: 10
     // === 添加自动测速功能 END === 
   },
 
