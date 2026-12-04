@@ -208,6 +208,9 @@ const main = (config) => {
       if (typeof groupDef.url === "string") {
         newGroup.url = groupDef.url;
       }
+      if (typeof groupDef.tolerance === "number") {
+        newGroup.tolerance = groupDef.tolerance;
+      }
     }
     // 去重新建分组
     const exists = groups.some(g => g.name === newGroup.name);
