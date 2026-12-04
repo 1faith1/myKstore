@@ -21,7 +21,7 @@ const FIXED_OR_CUSTOM = {
   // PROXY_GROUPS中tolerance(延迟容差ms,防止切换网络抖动)使用，也可以在PROXY_GROUPS中interval后面单独自定义
   // 新测出的最快节点延迟，和当前正在使用节点的延迟做对比。
   // 新最快节点延迟 ＜ 当前节点延迟，并且差值 ＞ tolerance → 才切换
-  FIXED_TOLERANCE: 10,
+  FIXED_TOLERANCE: 50,
 };
 
 const PROXY_GROUPS = [
