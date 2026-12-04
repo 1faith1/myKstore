@@ -30,7 +30,7 @@ const PROXY_GROUPS = [
   {
     name: "AAA - [全部-自动更新]",
     match: /.*/,
-    interval: FIXED_OR_CUSTOM.INTERVAL,
+    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
     type: "url-test",
     url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
     tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
