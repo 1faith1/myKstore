@@ -8,9 +8,8 @@ const NEW_RULES = [
   "DOMAIN-SUFFIX,store.cdn.queniuqe.com,DIRECT",
   "DOMAIN-SUFFIX,steamserver.net,DIRECT",
   "DOMAIN-SUFFIX,www.sina,DIRECT",
-  "DOMAIN-SUFFIX,mf.dp.wpurl.cc,DIRECT",
-  "DOMAIN-SUFFIX,wpurl.cc,DIRECT",
   "IP-CIDR,154.44.20.0/24,DIRECT",
+  "IP-CIDR,64.90.2.90/24,DIRECT",
 ];
 
 // 可以固定可以自定义的参数
