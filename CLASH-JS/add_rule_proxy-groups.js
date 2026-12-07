@@ -9,6 +9,7 @@ const NEW_RULES = [
   "DOMAIN-SUFFIX,steamserver.net,DIRECT",
   "DOMAIN-SUFFIX,www.sina,DIRECT",
   "DOMAIN-SUFFIX,mf.dp.wpurl.cc,DIRECT",
+  "DOMAIN-SUFFIX,wpurl.cc,DIRECT",
   "IP-CIDR,154.44.20.0/24,DIRECT",
 ];
 
