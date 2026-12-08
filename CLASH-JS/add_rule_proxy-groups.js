@@ -8,7 +8,7 @@ const NEW_RULES = [
   "DOMAIN-SUFFIX,steamserver.net,DIRECT",
   "DOMAIN-SUFFIX,www.sina.com.cn,DIRECT",
   "IP-CIDR,154.44.20.0/24,DIRECT",
-  "IP-CIDR,64.90.2.90/24,DIRECT",  // 闪连地址 - https://mf.dp.wpurl.cc/user/parse 
+  "IP-CIDR,64.90.2.90/24,DIRECT",  // 闪链地址 - https://mf.dp.wpurl.cc/user/parse 
 ];
 
 const FIXED_OR_CUSTOM = {
