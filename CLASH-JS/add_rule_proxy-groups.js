@@ -14,17 +14,8 @@ const NEW_RULES = [
 
 // 可以固定可以自定义的参数
 const FIXED_OR_CUSTOM = {
-  // ==============================================================================
-  // PROXY_GROUPS中url(测速地址)使用，也可以在PROXY_GROUPS中url后面单独自定义
-  //FIXED_TEST_URL: "https://cp.cloudflare.com/generate_204",
   FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
-  // ==============================================================================
-  // PROXY_GROUPS中interval(测速间隔时长/s)使用，也可以在PROXY_GROUPS中interval后面单独自定义
   FIXED_INTERVAL: 1800,
-  // ==============================================================================
-  // PROXY_GROUPS中tolerance(延迟容差ms,防止切换网络抖动)使用，也可以在PROXY_GROUPS中interval后面单独自定义
-  // 新测出的最快节点延迟，和当前正在使用节点的延迟做对比。
-  // 新最快节点延迟 ＜ 当前节点延迟，并且差值 ＞ tolerance → 才切换
   FIXED_TOLERANCE: 50,
   // ==============================================================================
 };
