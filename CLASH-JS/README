@@ -23,7 +23,7 @@ const FIXED_OR_CUSTOM = {
   FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
   // ================= interval 探测周期/秒(s)
   //     PROXY_GROUPS中interval(测速间隔时长/s)使用，也可以在PROXY_GROUPS中interval后面单独自定义
-  FIXED_INTERVAL: 1800, // 0.5小时测速一次
+  FIXED_INTERVAL: 300, // 5分钟测速一次
   // ================= tolerance(延迟容差ms)
   //     【type: "url-test"】特定参数: tolerance（延迟容差ms，防抖动）
   //     PROXY_GROUPS中tolerance(延迟容差ms,防止切换网络抖动)使用，也可以在PROXY_GROUPS中interval后面单独自定义
