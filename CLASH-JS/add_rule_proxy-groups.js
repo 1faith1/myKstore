@@ -14,7 +14,7 @@ const NEW_RULES = [
 const FIXED_OR_CUSTOM = {
   FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
   FIXED_INTERVAL: 300,
-  FIXED_TOLERANCE: 100,
+  FIXED_TOLERANCE: 99,
 };
 
 const PROXY_GROUPS = [
