@@ -1,5 +1,4 @@
 // ======= 用户配置区 START =======
-// 新追加的直连地址,开启规则后下面的所有都走本地直连，不用梯子进行访问
 const NEW_RULES = [
   "DOMAIN-SUFFIX,bing.com,DIRECT",
   "DOMAIN-SUFFIX,csdn.net,DIRECT",
@@ -12,7 +11,6 @@ const NEW_RULES = [
   "IP-CIDR,64.90.2.90/24,DIRECT",
 ];
 
-// 可以固定可以自定义的参数
 const FIXED_OR_CUSTOM = {
   FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
   FIXED_INTERVAL: 1800,
@@ -20,8 +18,6 @@ const FIXED_OR_CUSTOM = {
 };
 
 const PROXY_GROUPS = [
-  // === 单/多区域组合 - 分组创建 示例 - 自动进行延迟测试
-  // 使用此模式match对应地址进行模糊搜索，即使没有也不影响使用
   {
     name: "AAA - [全部-自动更新]",
     match: /.*/,
