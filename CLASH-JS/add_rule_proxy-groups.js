@@ -19,7 +19,7 @@ const FIXED_OR_CUSTOM = {
   //FIXED_TEST_URL: "https://cp.cloudflare.com/generate_204",
   FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
   // ==============================================================================
-  // PROXY_GROUPS中interval(测速时长ms)使用，也可以在PROXY_GROUPS中interval后面单独自定义
+  // PROXY_GROUPS中interval(测速间隔时长/s)使用，也可以在PROXY_GROUPS中interval后面单独自定义
   FIXED_INTERVAL: 1800,
   // ==============================================================================
   // PROXY_GROUPS中tolerance(延迟容差ms,防止切换网络抖动)使用，也可以在PROXY_GROUPS中interval后面单独自定义
