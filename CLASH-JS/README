@@ -26,7 +26,7 @@ const PROXY_GROUPS = [
     // === 添加自动测速功能 START === 
     // ==================================== type: "url-test",节点延迟波动会换出口，容易断会话
     type: "url-test",
-    //  interval 探测周期
+    //  interval 探测周期/秒(s)
     interval: 3600, // 1小时测速一次
     //  url 探测地址
     url: "http://www.gstatic.com/generate_204",
