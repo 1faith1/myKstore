@@ -17,7 +17,6 @@ const FIXED_OR_CUSTOM = {
   FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
   FIXED_INTERVAL: 1800,
   FIXED_TOLERANCE: 50,
-  // ==============================================================================
 };
 
 const PROXY_GROUPS = [
