@@ -207,9 +207,9 @@ del_failure_url(){
     DEL_FAILURE_URL_FILE=$1
     DEL_FAILURE_URL_GROUP=$2
     TEST_URL_TMP_RESULT='testUrlTmpResult.txt'
-    FFMPED_INFODIR="ffmped-info"
-    [[ $(ls -d ${FFMPED_INFODIR} >/dev/null 2>&1) ]] || mkdir -p ${FFMPED_INFODIR}
-    [[ $(ls ${FFMPED_INFODIR}) ]] && rm -f ${FFMPED_INFODIR}/*
+    FFMPEG_INFODIR="ffmpeg-info"
+    [[ $(ls -d ${FFMPEG_INFODIR} >/dev/null 2>&1) ]] || mkdir -p ${FFMPEG_INFODIR}
+    [[ $(ls ${FFMPEG_INFODIR}) ]] && rm -f ${FFMPEG_INFODIR}/*
     echo '' >${TEST_URL_TMP_RESULT}
     CAT_ALL_URL_LIST=$(grep -En ${DEL_FAILURE_URL_GROUP} -A1  ${DEL_FAILURE_URL_FILE} |grep -E "[0-9]+-http")
     while read line
@@ -224,7 +224,7 @@ del_failure_url(){
             DEL_FAILURE_URL_HANGNUM=$(echo "$line"|awk -F "-http" '{print $1}')
             CURL_URL=$(echo "$line"|awk -F "-http" '{print "http"$NF}')
             DELTVNUMDEL_1=`echo $((${DEL_FAILURE_URL_HANGNUM} - 1))`
-            TEMP_FILE="${FFMPED_INFODIR}/${DELTVNUMDEL_1}.tmp"
+            TEMP_FILE="${FFMPEG_INFODIR}/${DELTVNUMDEL_1}.tmp"
             #curl -f -s -m 1 $CURL_URL -o /dev/null
             # 下面的ffmpeg命令作用：拉取这个直播地址，尝试解码 5 秒钟，只看能不能正常读流、有没有报错，不保存视频文件。
             # ✅ 适合批量检测直播源存活、是否花屏、是否断流。
@@ -265,7 +265,7 @@ del_failure_url(){
     done <<< "$CAT_ALL_URL_LIST"
     # 在这里卡住！等上面所有后台ffmpeg全部跑完【直接写 `wait` 不带参数，等待当前会话所有后台任务结束】
     wait
-    #[[ $(ls ${FFMPED_INFODIR}) ]] && rm -f ${FFMPED_INFODIR}/*
+    #[[ $(ls ${FFMPEG_INFODIR}) ]] && rm -f ${FFMPEG_INFODIR}/*
     # 上面所有后台进程全部跑完，读取文件全部内容
     READ_RAW=$(< ${TEST_URL_TMP_RESULT})
     # 删除上面读取出内容变量所有换行、空格
