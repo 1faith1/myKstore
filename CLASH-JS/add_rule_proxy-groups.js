@@ -114,6 +114,14 @@ const PROXY_GROUPS = [
     url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
     tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
   },
+  {
+    name: "AAA - [科威特-自动更新]",
+    match: /(科威特)/,
+    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
+    type: "url-test",
+    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
+    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
+  },
 ];
 // ======= 用户配置区 END =======
 
