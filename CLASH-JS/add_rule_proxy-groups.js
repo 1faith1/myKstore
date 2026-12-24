@@ -11,20 +11,30 @@ const NEW_RULES = [
   "IP-CIDR,64.90.2.90/24,DIRECT",  // 闪链地址 - https://mf.dp.wpurl.cc/user/parse 
 ];
 
+const FIXED_OR_CUSTOM = {
+  FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
+  FIXED_INTERVAL: 300, // 5分钟测速一次
+  FIXED_TOLERANCE: 50,
+
+};
+const TYPE_PROXY_CONFIG =[
+  FIXED_TYPE_URL_TEST: "url: FIXED_OR_CUSTOM.FIXED_TEST_URL, interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE",
+  CUSTOM_TYPE_URL_TEST: "url: FIXED_OR_CUSTOM.FIXED_TEST_URL, interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE",
+]
 const URLTEST_PROXY_CONFIG = [
-  { region: "全部",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "香港",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "台湾",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "新加坡",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "加拿大",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "美国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "日本",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "泰国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "越南",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "德国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "马来西亚", url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "巴西",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "科威特",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "全部",      },
+  { region: "香港",     url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "台湾",     url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "新加坡",   url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "加拿大",   url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "美国",     url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "日本",     url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "泰国",     url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "越南",     url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "德国",     url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "马来西亚", url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "巴西",     url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
+  { region: "科威特",   url: "FIXED_OR_CUSTOM.FIXED_TEST_URL", interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE },
 ];
 
 const PROXY_GROUPS = [];
