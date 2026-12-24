@@ -76,3 +76,31 @@ const NEW_RULES = [
         ];
 */
 // 精简版写法
+const URLTEST_PROXY_CONFIG = [
+  { region: "全部",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "香港",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "台湾",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "新加坡",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "加拿大",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "美国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "日本",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "泰国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "越南",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "德国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "马来西亚", url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "巴西",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "科威特",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+];
+
+const PROXY_GROUPS = [];
+// URL-TEST模式列表生成
+for (const { region, url, interval, tolerance } of URLTEST_PROXY_CONFIG) {
+  PROXY_GROUPS.push({
+    name: `AAA - [${region}-自动更新]`,
+    match: region === "全部" ? /.*/ : new RegExp(`(${region})`),
+    interval,
+    type: "url-test",
+    url,
+    tolerance,
+  });
+}
