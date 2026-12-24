@@ -11,118 +11,34 @@ const NEW_RULES = [
   "IP-CIDR,64.90.2.90/24,DIRECT",  // 闪链地址 - https://mf.dp.wpurl.cc/user/parse 
 ];
 
-const FIXED_OR_CUSTOM = {
-  FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
-  FIXED_INTERVAL: 300,
-  FIXED_TOLERANCE: 100,
-};
-
-const PROXY_GROUPS = [
-  {
-    name: "AAA - [全部-自动更新]",
-    match: /.*/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [香港-自动更新]",
-    match: /(香港)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [台湾-自动更新]",
-    match: /(台湾)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [新加坡-自动更新]",
-    match: /(新加坡)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [加拿大-自动更新]",
-    match: /(加拿大)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [美国-自动更新]",
-    match: /(美国)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [日本-自动更新]",
-    match: /(日本)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [泰国-自动更新]",
-    match: /(泰国)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [越南-自动更新]",
-    match: /(越南)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [德国-自动更新]",
-    match: /(德国)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [马来西亚-自动更新]",
-    match: /(马来西亚)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [巴西-自动更新]",
-    match: /(巴西)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
-  {
-    name: "AAA - [科威特-自动更新]",
-    match: /(科威特)/,
-    interval: FIXED_OR_CUSTOM.FIXED_INTERVAL,
-    type: "url-test",
-    url: FIXED_OR_CUSTOM.FIXED_TEST_URL,
-    tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE,
-  },
+const URLTEST_PROXY_CONFIG = [
+  { region: "全部",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "香港",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "台湾",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "新加坡",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "加拿大",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "美国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "日本",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "泰国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "越南",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "德国",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "马来西亚", url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "巴西",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
+  { region: "科威特",   url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
 ];
+
+const PROXY_GROUPS = [];
+// URL-TEST模式列表生成
+for (const { region, url, interval, tolerance } of URLTEST_PROXY_CONFIG) {
+  PROXY_GROUPS.push({
+    name: `AAA - [${region}-自动更新]`,
+    match: region === "全部" ? /.*/ : new RegExp(`(${region})`),
+    interval,
+    type: "url-test",
+    url,
+    tolerance,
+  });
+}
 // ======= 用户配置区 END =======
 
 
