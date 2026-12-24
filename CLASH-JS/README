@@ -76,11 +76,34 @@ const NEW_RULES = [
         ];
 */
 // 精简版写法
-const URLTEST_PROXY_CONFIG = [
-  { region: "全部",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-  { region: "香港",     url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 100 },
-];
+const TYPE_PROXY_CONFIG = {
+  FIXED_TYPE_URL_TEST: {
+    url: "http://www.gstatic.com/generate_204",
+    interval: 300,
+    tolerance: 50,
+  },
+  CUSTOM_TYPE_URL_TEST: {
+    url: "https://cp.cloudflare.com/generate_204",
+    interval: 300,
+    tolerance: 50,
+  },
+};
 
+const URLTEST_PROXY_CONFIG = [
+  { region: "全部",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "香港",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "台湾",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "新加坡",   ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "加拿大",   ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "美国",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "日本",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "泰国",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "越南",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "德国",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "马来西亚", ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "巴西",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "科威特",   ...TYPE_PROXY_CONFIG.CUSTOM_TYPE_URL_TEST },
+];
 const PROXY_GROUPS = [];
 // URL-TEST模式列表生成
 for (const { region, url, interval, tolerance } of URLTEST_PROXY_CONFIG) {
