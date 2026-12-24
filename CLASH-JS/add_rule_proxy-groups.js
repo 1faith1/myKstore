@@ -11,29 +11,33 @@ const NEW_RULES = [
   "IP-CIDR,64.90.2.90/24,DIRECT",  // 闪链地址 - https://mf.dp.wpurl.cc/user/parse 
 ];
 
-const FIXED_OR_CUSTOM = {
-  FIXED_TEST_URL: "http://www.gstatic.com/generate_204",
-  FIXED_INTERVAL: 300, // 5分钟测速一次
-  FIXED_TOLERANCE: 50,
+const TYPE_PROXY_CONFIG = {
+  FIXED_TYPE_URL_TEST: {
+    url: "http://www.gstatic.com/generate_204",
+    interval: 300,
+    tolerance: 50,
+  },
+  CUSTOM_TYPE_URL_TEST: {
+    url: "https://cp.cloudflare.com/generate_204",
+    interval: 300,
+    tolerance: 50,
+  },
 };
-const TYPE_PROXY_CONFIG =[
-  FIXED_TYPE_URL_TEST: "url: FIXED_OR_CUSTOM.FIXED_TEST_URL, interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE",
-  CUSTOM_TYPE_URL_TEST: "url: https://cp.cloudflare.com/generate_204, interval: FIXED_OR_CUSTOM.FIXED_INTERVAL, tolerance: FIXED_OR_CUSTOM.FIXED_TOLERANCE",
-]
+
 const URLTEST_PROXY_CONFIG = [
-  { region: "全部",      },
-  { region: "香港",     TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "台湾",     TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "新加坡",   TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "加拿大",   TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "美国",     TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "日本",     TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "泰国",     TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "越南",     TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "德国",     TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "马来西亚", TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "巴西",     TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "科威特",   TYPE_PROXY_CONFIG.CUSTOM_TYPE_URL_TEST },
+  { region: "全部",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "香港",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "台湾",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "新加坡",   ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "加拿大",   ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "美国",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "日本",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "泰国",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "越南",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "德国",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "马来西亚", ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "巴西",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
+  { region: "科威特",   ...TYPE_PROXY_CONFIG.CUSTOM_TYPE_URL_TEST },
 ];
 
 const PROXY_GROUPS = [];
