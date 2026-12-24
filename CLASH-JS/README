@@ -88,7 +88,6 @@ const TYPE_PROXY_CONFIG = {
     tolerance: 50,
   },
 };
-
 const URLTEST_PROXY_CONFIG = [
   { region: "全部",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
   { region: "香港",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
