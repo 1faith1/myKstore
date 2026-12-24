@@ -28,7 +28,6 @@ const URLTEST_PROXY_CONFIG = [
 ];
 
 const PROXY_GROUPS = [];
-// URL-TEST模式列表生成
 for (const { region, url, interval, tolerance } of URLTEST_PROXY_CONFIG) {
   PROXY_GROUPS.push({
     name: `AAA - [${region}-自动更新]`,
