@@ -37,7 +37,7 @@ const URLTEST_PROXY_CONFIG = [
   { region: "德国",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
   { region: "马来西亚", ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
   { region: "巴西",     ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
-  { region: "科威特",   ...TYPE_PROXY_CONFIG.CUSTOM_TYPE_URL_TEST },
+  { region: "科威特",   ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
 ];
 
 const PROXY_GROUPS = [];
