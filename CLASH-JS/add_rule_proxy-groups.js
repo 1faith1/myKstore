@@ -40,6 +40,9 @@ const URLTEST_PROXY_CONFIG = [
   { region: "科威特",   ...TYPE_PROXY_CONFIG.FIXED_TYPE_URL_TEST },
 ];
 
+// ======= 用户配置区 END =======
+
+
 const PROXY_GROUPS = [];
 for (const { region, url, interval, tolerance } of URLTEST_PROXY_CONFIG) {
   PROXY_GROUPS.push({
@@ -51,9 +54,6 @@ for (const { region, url, interval, tolerance } of URLTEST_PROXY_CONFIG) {
     tolerance,
   });
 }
-// ======= 用户配置区 END =======
-
-
 // ============== 核心逻辑 ==============
 const main = (config) => {
   console.log("🚀 FIClash 脚本开始执行");
