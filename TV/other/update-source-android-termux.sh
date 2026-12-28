@@ -418,9 +418,12 @@ local_chuli_yuan_source(){
   add_new_source_to_live_m3u
   ## ==================== 处理${NEW_SOURCE_FILE_NAME}文件数据
   #NEW_FILE_NUM=$(grep -En  "TG频道" ${NEW_SOURCE_FILE_NAME}|grep "官网地址"|awk -F ":" '{print $1}')
-  #echo "处理${NEW_SOURCE_FILE_NAME}文件中数据，删除TG等无关信息"
-  #sed -i -e "1d" -e "${NEW_FILE_NUM},`echo $((${NEW_FILE_NUM} + 1))`d" ${NEW_SOURCE_FILE_NAME}
-
+  NEW_FILE_NUM=$(grep -En  "TG频道" ${NEW_SOURCE_FILE_NAME}|awk -F ":" '{print $1}')
+  if [[ ! -z ${NEW_FILE_NUM} ]];then
+      echo "处理${NEW_SOURCE_FILE_NAME}文件中数据，删除TG等无关信息"
+      sed -i -e "1d" -e "${NEW_FILE_NUM},`echo $((${NEW_FILE_NUM} + 1))`d" ${NEW_SOURCE_FILE_NAME}
+  if
+  
   # ====
   echo "添加处理后的${NEW_SOURCE_FILE_NAME}文件中源到${MY_SOURCE_FILE_NAME}文件中"
   sed -i "${FIND_ME_FILE_ONE_NUM}r ${NEW_SOURCE_FILE_NAME}" ${MY_SOURCE_FILE_NAME}
