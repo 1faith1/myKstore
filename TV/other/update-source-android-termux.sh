@@ -376,8 +376,10 @@ add_new_source_to_live_m3u(){
   do
       downLoadUrlFile "${url}" "${file}" "20"
       NEW_FILE_NUM=$(grep -En "TG频道"  ${file}|awk -F ":" '{print $1}')
-      sed -i -e "1d" -e "${NEW_FILE_NUM},`echo $((${NEW_FILE_NUM} + 1))`d" ${file}
-      echo "处理${file}文件中数据，删除TG等无关信息"
+      if [[ -z ${NEW_FILE_NUM} ]];then
+          sed -i -e "1d" -e "${NEW_FILE_NUM},`echo $((${NEW_FILE_NUM} + 1))`d" ${file}
+          echo "处理${file}文件中数据，删除TG等无关信息"
+      fi
       cat ${file} >> ${NEW_SOURCE_FILE_NAME}
   done < <(printf "%s\n" "${NEW_GOOD_SOURCE[@]}")
 }
