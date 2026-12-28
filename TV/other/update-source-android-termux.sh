@@ -150,6 +150,18 @@ remove_group_title (){
 }
 
 # ---------------------------------------------------------------------------------------------------
+# 转换文件为unix格式，避免文件有乱码格式
+# ---------------------------------------------------------------------------------------------------
+dos2unix_file (){
+  DOS2UNIX_FILE=$1
+  if [[ -z $DOS2UNIX_FILE ]];then
+    echo '缺失想要转换为unix格式的文件，请检查' && exit 4
+  else
+    dos2unix ${DOS2UNIX_FILE}
+  fi
+}
+
+# ---------------------------------------------------------------------------------------------------
 # 单独删除(某一个group-title里面)某一个/多个喜欢的节目[目前此功能在脚本中取消了]
 # ---------------------------------------------------------------------------------------------------
 del_tv_to_group_title (){
@@ -374,7 +386,7 @@ add_new_source_to_live_m3u(){
   )
   while IFS=' ' read -r url file
   do
-      downLoadUrlFile "${url}" "${file}" "20"
+      downLoadUrlFile "${url}" "${file}" "20" && dos2unix_file "${file}"
       NEW_FILE_NUM=$(grep -En "TG频道"  ${file}|awk -F ":" '{print $1}')
       if [[ ! -z ${NEW_FILE_NUM} ]];then
           sed -i -e "1d" -e "${NEW_FILE_NUM},`echo $((${NEW_FILE_NUM} + 1))`d" ${file}
@@ -402,8 +414,8 @@ local_chuli_yuan_source(){
   fi
 
   # 下载我得源文件和更新源文件
-  downLoadUrlFile "${MY_SOURCE_ADD}" "${MY_SOURCE_FILE_NAME}" "20"
-  downLoadUrlFile "${NEW_SOURCE_ADD}" "${NEW_SOURCE_FILE_NAME}" "20"
+  downLoadUrlFile "${MY_SOURCE_ADD}" "${MY_SOURCE_FILE_NAME}" "20" && dos2unix_file "${MY_SOURCE_FILE_NAME}"
+  downLoadUrlFile "${NEW_SOURCE_ADD}" "${NEW_SOURCE_FILE_NAME}" "20" && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
   # 查找文本中"#============="所在行数
   FIND_ME_FILE_ONE_NUM=$(grep -En "#=====+" ${MY_SOURCE_FILE_NAME} |head -1|awk -F ":" '{print $1}')
   FIND_ME_FILE_TWO_NUM=$(grep -En "#=====+" ${MY_SOURCE_FILE_NAME} |tail -1|awk -F ":" '{print $1}')
