@@ -423,7 +423,6 @@ local_chuli_yuan_source(){
       echo "处理${NEW_SOURCE_FILE_NAME}文件中数据，删除TG等无关信息"
       sed -i -e "1d" -e "${NEW_FILE_NUM},`echo $((${NEW_FILE_NUM} + 1))`d" ${NEW_SOURCE_FILE_NAME}
   fi
-  
   # ====
   echo "添加处理后的${NEW_SOURCE_FILE_NAME}文件中源到${MY_SOURCE_FILE_NAME}文件中"
   sed -i "${FIND_ME_FILE_ONE_NUM}r ${NEW_SOURCE_FILE_NAME}" ${MY_SOURCE_FILE_NAME}
