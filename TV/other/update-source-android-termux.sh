@@ -611,7 +611,7 @@ custom_yangweishi(){
   # ==============================================================
   # ==============================================================
   # 获取NEWFILE_2中所有ys的名字
-  GET_CCTV_CHINESE=$(awk -F "," '{print $NF}' ${NEWFILE_2} |grep -Ev "^http"|grep -Ei "cctv(1[0-7]|[1-9])"|sort|uniq)
+  GET_CCTV_CHINESE=$(awk -F "," '{print $NF}' ${NEWFILE_2} |grep -Ev "^http"|grep -Ei "cctv(1[0-7]|[1-9])"|grep -Ev "欧|美"|sort|uniq)
   #for ONLY_CCTV_CHINESE in ${GET_CCTV_CHINESE[@]}
   while read line
   do
