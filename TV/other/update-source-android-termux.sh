@@ -403,7 +403,7 @@ add_new_source_to_live_m3u(){
   )
   while IFS=' ' read -r url file
   do
-      downLoadUrlFile "${url}" "${file}" "20" && dos2unix_file "${file}"
+      downLoadUrlFile "${url}" "${file}" "20" "default_ua" && dos2unix_file "${file}"
       NEW_FILE_NUM=$(grep -En "TG频道"  ${file}|awk -F ":" '{print $1}')
       if [[ ! -z ${NEW_FILE_NUM} ]];then
           sed -i -e "1d" -e "${NEW_FILE_NUM},`echo $((${NEW_FILE_NUM} + 1))`d" ${file}
@@ -431,9 +431,8 @@ local_chuli_yuan_source(){
   fi
 
   # 下载我得源文件和更新源文件
-  downLoadUrlFile "${MY_SOURCE_ADD}" "${MY_SOURCE_FILE_NAME}" "20" && dos2unix_file "${MY_SOURCE_FILE_NAME}"
-  wget -U "okhttp/3.12.1"  --referer="https://iptv.445569.xyz/"  -T 20 -t 3  -O live.m3u "https://iptv.445569.xyz/live.m3u"  && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
-  #downLoadUrlFile "${NEW_SOURCE_ADD}" "${NEW_SOURCE_FILE_NAME}" "20" && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
+  downLoadUrlFile "${MY_SOURCE_ADD}" "${MY_SOURCE_FILE_NAME}" "20" "default_ua" && dos2unix_file "${MY_SOURCE_FILE_NAME}"
+  downLoadUrlFile "${NEW_SOURCE_ADD}" "${NEW_SOURCE_FILE_NAME}" "20" "tvbox_ua" && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
   # 查找文本中"#============="所在行数
   FIND_ME_FILE_ONE_NUM=$(grep -En "#=====+" ${MY_SOURCE_FILE_NAME} |head -1|awk -F ":" '{print $1}')
   FIND_ME_FILE_TWO_NUM=$(grep -En "#=====+" ${MY_SOURCE_FILE_NAME} |tail -1|awk -F ":" '{print $1}')
@@ -744,8 +743,7 @@ env_load (){
   # 截断文件名（test.txt）
   MY_SOURCE_FILE_NAME=$( echo ${MY_SOURCE_ADD} |awk -F "/" '{print $NF}')
   # 官方源，下载到本地后处理内容
-  #NEW_SOURCE_ADD='https://iptv.445569.xyz/live.m3u'
-  NEW_SOURCE_ADD='https://dotv.tmxk.kdns.fr/live.m3u?key=LEON888'
+  NEW_SOURCE_ADD='https://iptv.445569.xyz/live.m3u'
   # 截断文件名（live.m3u）
   #NEW_SOURCE_FILE_NAME=$(echo ${NEW_SOURCE_ADD}|awk -F "/" '{print $NF}')
   NEW_SOURCE_FILE_NAME='live.m3u'
