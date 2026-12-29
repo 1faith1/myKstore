@@ -417,7 +417,8 @@ local_chuli_yuan_source(){
 
   # 下载我得源文件和更新源文件
   downLoadUrlFile "${MY_SOURCE_ADD}" "${MY_SOURCE_FILE_NAME}" "20" && dos2unix_file "${MY_SOURCE_FILE_NAME}"
-  downLoadUrlFile "${NEW_SOURCE_ADD}" "${NEW_SOURCE_FILE_NAME}" "20" && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
+  wget -U "okhttp/3.12.1"  --referer="https://iptv.445569.xyz/"  -T 20 -t 3  -O live.m3u "https://iptv.445569.xyz/live.m3u"  && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
+  #downLoadUrlFile "${NEW_SOURCE_ADD}" "${NEW_SOURCE_FILE_NAME}" "20" && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
   # 查找文本中"#============="所在行数
   FIND_ME_FILE_ONE_NUM=$(grep -En "#=====+" ${MY_SOURCE_FILE_NAME} |head -1|awk -F ":" '{print $1}')
   FIND_ME_FILE_TWO_NUM=$(grep -En "#=====+" ${MY_SOURCE_FILE_NAME} |tail -1|awk -F ":" '{print $1}')
