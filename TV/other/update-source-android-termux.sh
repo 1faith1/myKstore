@@ -339,13 +339,14 @@ add_tv_to_group_title (){
 # ---------------------------------------------------------------------------------------------------
 # 作用： 下载某个url对应的文件
 # ---------------------------------------------------------------------------------------------------
-# 【使用方法：downLoadUrlFile "${下载文件url地址}" "${url对应的文件名字-可以自定义}" "${尝试下载几次,失败后就报错不在尝试下载}" "${浏览器访问时候的UA(默认是浏览器，可以模拟TVBOX访问)}"】 
+# 【使用方法：downLoadUrlFile "${下载文件url地址}" "${url对应的文件名字-可以自定义}" "${尝试下载几次,失败后就报错不在尝试下载}" "${浏览器访问时候的UA(默认是浏览器，可以模拟TVBOX访问)}" "${防止下载文件时卡主设置的超时时间}"】 
 downLoadUrlFile(){
   DOWNLOAD_URL_ADD=$1
   DOWNLOAD_URL_FILENAME=$2
   TRY_DOWNLOAD_NUM=$3
   BROWSER_UA=$4
-  if [ -z "$DOWNLOAD_URL_ADD" ] || [ -z "$DOWNLOAD_URL_FILENAME" ] || [ -z "$TRY_DOWNLOAD_NUM" ] || [ -z "$BROWSER_UA" ]; then
+  DOWNLOAD_TIMEOUT=$5
+  if [ -z "$DOWNLOAD_URL_ADD" ] || [ -z "$DOWNLOAD_URL_FILENAME" ] || [ -z "$TRY_DOWNLOAD_NUM" ] || [ -z "$BROWSER_UA" ] || [ -z "$DOWNLOAD_TIMEOUT" ]; then
           echo "downLoadUrlFile方法参数使用有误：请检查" && exit 4
   fi
   START_TRY_DOWNLOAD_NUM=0
@@ -360,10 +361,10 @@ downLoadUrlFile(){
               # --tries=1 表示让 wget 只尝试下载 1 次，失败后不再重试.即下载时若遇到网络问题或服务器无响应，wget 不会自动重新连接，直接报错退出。
               # -q / --quiet：静默模式，完全不输出任何信息
               # --no-cache作用：禁止代理 / 服务器缓存**，自动带上请求头 `Cache-Control: no-cache, Pragma: no-cache`，强制拉取最新源文件
-              wget -q --no-cache -O ${DOWNLOAD_URL_FILENAME} --tries=1 ${DOWNLOAD_URL_ADD}
+              timeout ${DOWNLOAD_TIMEOUT} wget -q --no-cache -O ${DOWNLOAD_URL_FILENAME} --tries=1 ${DOWNLOAD_URL_ADD}
           elif [[ ${BROWSER_UA} == 'tvbox_ua' ]];then
               # ua为tvbox_ux时会模拟tvbox客户端访问文件
-              wget -U "okhttp/3.12.1" -q --no-cache -O ${DOWNLOAD_URL_FILENAME} --tries=1 ${DOWNLOAD_URL_ADD}
+              timeout ${DOWNLOAD_TIMEOUT} wget -U "okhttp/3.12.1" -q --no-cache -O ${DOWNLOAD_URL_FILENAME} --tries=1 ${DOWNLOAD_URL_ADD}
           fi    
           
 
@@ -373,10 +374,10 @@ downLoadUrlFile(){
           #      # -m 单次请求最大等待 6 秒（超时自动判定失败）
           #      # -f 4xx、5xx 状态码都会直接让 curl 返回失败
           #      # -o /dev/null 把响应内容丢弃.本次需要内容，将内容放在了$file中
-          #      curl -f -s -m 5 ${DOWNLOAD_URL_ADD} -o ${DOWNLOAD_URL_FILENAME}
+          #      timeout ${DOWNLOAD_TIMEOUT} curl -f -s -m 5 ${DOWNLOAD_URL_ADD} -o ${DOWNLOAD_URL_FILENAME}
           #elif  [[ ${BROWSER_UA} == 'tvbox_ua' ]];then
           #      # ua为tvbox_ux时会模拟tvbox客户端访问文件
-          #      curl -A "okhttp/3.12.1" -f -s -m 5   ${DOWNLOAD_URL_ADD} -o ${DOWNLOAD_URL_FILENAME}
+          #      timeout ${DOWNLOAD_TIMEOUT} curl -A "okhttp/3.12.1" -f -s -m 5   ${DOWNLOAD_URL_ADD} -o ${DOWNLOAD_URL_FILENAME}
           #fi
           if [ $? -eq 0 ];then
                   echo "      END: 成功下载${DOWNLOAD_URL_FILENAME}文件"
@@ -403,7 +404,7 @@ add_new_source_to_live_m3u(){
   )
   while IFS=' ' read -r url file
   do
-      downLoadUrlFile "${url}" "${file}" "20" "default_ua" && dos2unix_file "${file}"
+      downLoadUrlFile "${url}" "${file}" "20" "default_ua" '5' && dos2unix_file "${file}"
       NEW_FILE_NUM=$(grep -En "TG频道"  ${file}|awk -F ":" '{print $1}')
       if [[ ! -z ${NEW_FILE_NUM} ]];then
           sed -i -e "1d" -e "${NEW_FILE_NUM},`echo $((${NEW_FILE_NUM} + 1))`d" ${file}
@@ -431,8 +432,8 @@ local_chuli_yuan_source(){
   fi
 
   # 下载我得源文件和更新源文件
-  downLoadUrlFile "${MY_SOURCE_ADD}" "${MY_SOURCE_FILE_NAME}" "20" "default_ua" && dos2unix_file "${MY_SOURCE_FILE_NAME}"
-  downLoadUrlFile "${NEW_SOURCE_ADD}" "${NEW_SOURCE_FILE_NAME}" "20" "tvbox_ua" && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
+  downLoadUrlFile "${MY_SOURCE_ADD}" "${MY_SOURCE_FILE_NAME}" "20" "default_ua" '5' && dos2unix_file "${MY_SOURCE_FILE_NAME}"
+  downLoadUrlFile "${NEW_SOURCE_ADD}" "${NEW_SOURCE_FILE_NAME}" "20" "tvbox_ua" '5' && dos2unix_file "${NEW_SOURCE_FILE_NAME}"
   # 查找文本中"#============="所在行数
   FIND_ME_FILE_ONE_NUM=$(grep -En "#=====+" ${MY_SOURCE_FILE_NAME} |head -1|awk -F ":" '{print $1}')
   FIND_ME_FILE_TWO_NUM=$(grep -En "#=====+" ${MY_SOURCE_FILE_NAME} |tail -1|awk -F ":" '{print $1}')
