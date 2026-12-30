@@ -236,7 +236,7 @@ del_failure_url(){
         (
             DEL_FAILURE_URL_HANGNUM=$(echo "$line"|awk -F "-http" '{print $1}')
             CURL_URL=$(echo "$line"|awk -F "-http" '{print "http"$NF}')
-            DELTVNUMDEL_1=`echo $((${_HANGNUM} - 1))`
+            DELTVNUMDEL_1=`echo $((${DEL_FAILURE_URL_HANGNUM} - 1))`
             TEMP_FILE="${FFMPEG_INFODIR}/${DELTVNUMDEL_1}.tmp"
             #curl -f -s -m 1 $CURL_URL -o /dev/null
             # 下面的ffmpeg命令作用：拉取这个直播地址，尝试解码 5 秒钟，只看能不能正常读流、有没有报错，不保存视频文件。
@@ -250,9 +250,9 @@ del_failure_url(){
             ret=$?
             # 返回值不为0，地址无法访问
             if [[ $ret -ne 0 ]];then
-                TV_INFO=$(sed -n "${DELTVNUMDEL_1}p" ${_FILE}|awk -F "," '{print $NF}')
-                echo "      删除${_GROUP}组：${TV_INFO}，${CURL_URL}"
-                echo "-e ${DELTVNUMDEL_1},${_HANGNUM}d" >> "$TEST_URL_TMP_RESULT"
+                TV_INFO=$(sed -n "${DELTVNUMDEL_1}p" ${DEL_FAILURE_URL_FILE}|awk -F "," '{print $NF}')
+                echo "      删除${DEL_FAILURE_URL_GROUP}组：${TV_INFO}，${CURL_URL}"
+                echo "-e ${DELTVNUMDEL_1},${DEL_FAILURE_URL_HANGNUM}d" >> "$TEST_URL_TMP_RESULT"
             else
                 # 获取解码速度
                 # =1.0x：刚好持平，解码速度 = 播放速度
@@ -263,14 +263,14 @@ del_failure_url(){
                 DROP_FRAMES=$(grep "^drop_frames=" ${TEMP_FILE} | tail -n1 | cut -d= -f2)
                 if [[ ${DROP_FRAMES} > 0 ]];then
                    # 丢帧，一定卡
-                   TV_INFO=$(sed -n "${DELTVNUMDEL_1}p" ${_FILE}|awk -F "," '{print $NF}')
-                   echo "      删除${_GROUP}组：${TV_INFO}，${CURL_URL}"
-                   echo "-e ${DELTVNUMDEL_1},${_HANGNUM}d" >> "$TEST_URL_TMP_RESULT"
+                   TV_INFO=$(sed -n "${DELTVNUMDEL_1}p" ${DEL_FAILURE_URL_FILE}|awk -F "," '{print $NF}')
+                   echo "      删除${DEL_FAILURE_URL_GROUP}组：${TV_INFO}，${CURL_URL}"
+                   echo "-e ${DELTVNUMDEL_1},${DEL_FAILURE_URL_HANGNUM}d" >> "$TEST_URL_TMP_RESULT"
                 elif [[ ${FFMPEG_SPEED} < 1.1 ]];then
                    # 解码速度跟不上，视频也会卡
-                   TV_INFO=$(sed -n "${DELTVNUMDEL_1}p" ${_FILE}|awk -F "," '{print $NF}')
-                   echo "      删除${_GROUP}组：${TV_INFO}，${CURL_URL}"
-                   echo "-e ${DELTVNUMDEL_1},${_HANGNUM}d" >> "$TEST_URL_TMP_RESULT"
+                   TV_INFO=$(sed -n "${DELTVNUMDEL_1}p" ${DEL_FAILURE_URL_FILE}|awk -F "," '{print $NF}')
+                   echo "      删除${DEL_FAILURE_URL_GROUP}组：${TV_INFO}，${CURL_URL}"
+                   echo "-e ${DELTVNUMDEL_1},${DEL_FAILURE_URL_HANGNUM}d" >> "$TEST_URL_TMP_RESULT"
                 fi
             fi
             rm -f ${TEMP_FILE}
@@ -286,7 +286,7 @@ del_failure_url(){
     # 如果有内容则执行sed
     if [[ ! -z "${CLEAN_READ_RAW}" ]];then
         SEDDELCOMMANDENV=$(cat ${TEST_URL_TMP_RESULT}|tr -s '\n' ' ')
-        sed -i ${SEDDELCOMMANDENV} ${_FILE}
+        sed -i ${SEDDELCOMMANDENV} ${DEL_FAILURE_URL_FILE}
         echo "      ====$(date '+%Y%m%d %H:%M:%S') - 全部检测完毕 ===="
     fi
 }
@@ -777,7 +777,7 @@ main (){
   # ==================== 清理"某个文件" 中 "某个组"下失效的url
   echo "清理${MY_SOURCE_FILE_NAME}文件${ADD_MY_ZIDINGYI_GROUP_TITLE_1}组中失效的url，过程较长请耐心等待。。。。。。"
   \cp -rp ${MY_SOURCE_FILE_NAME} ${MY_SOURCE_FILE_NAME}.del_failure.bak
-   "${MY_SOURCE_FILE_NAME}" "${ADD_MY_ZIDINGYI_GROUP_TITLE_1}"
+   del_failure_url "${MY_SOURCE_FILE_NAME}" "${ADD_MY_ZIDINGYI_GROUP_TITLE_1}"
   # ==================== 清理文件中失效的url END
   
   cd ${GITHUB_SOURCE_FILE_DIR}
