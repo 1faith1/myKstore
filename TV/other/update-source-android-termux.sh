@@ -399,7 +399,7 @@ add_new_source_to_live_m3u(){
         # 国内wfxy（格式:"网站   下载本地文件名"）
         "https://dotv.tmxk.kdns.fr/live.m3u?key=LEON888   weifengxiaoyi-gn.txt"  \
         # kl体育
-        #"https://ty.jsnzkpg.de5.net/all.m3u   kl-tiyu.txt"  
+        "https://ty.jsnzkpg.de5.net/all.m3u   kl-tiyu.txt"  
   )
   while IFS=' ' read -r url file
   do
