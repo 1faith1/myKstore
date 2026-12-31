@@ -667,6 +667,7 @@ custom_yangweishi(){
                 #echo $LINE_NUM
                 #echo $info && sleep 1
                 SED_CHANGE_TVG_NAME_INFO+=" -e ${LINE_NUM}s/${TVG_NAME_INFO}/tvg-name=\"${DISPLAY_NAME}\"/"
+                echo "      处理${NEWFILE_2}文件：${LINE_NUM}行${TVG_NAME_INFO}为tvg-name=\"${DISPLAY_NAME}\""
              fi
           fi
           #echo $SED_CHANGE_TVG_NAME_INFO
