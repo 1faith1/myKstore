@@ -668,7 +668,7 @@ custom_yangweishi(){
                 SED_CHANGE_TVG_NAME_INFO+=" -e ${LINE_NUM}s/${TVG_NAME_INFO}/tvg-name=\"${DISPLAY_NAME}\"/"
              fi
           fi
-          echo $SED_DEL_COMMAND_ENV
+          #echo $SED_CHANGE_TVG_NAME_INFO
   done < <(grep -Evn "^http|^[[:space:]]*$" ${NEWFILE_2})
   sed  -i ${SED_CHANGE_TVG_NAME_INFO} ${NEWFILE_2}
   # ==================== 重新排序自定义组中央卫节目
