@@ -652,6 +652,25 @@ custom_yangweishi(){
   # 修改/group-title为自定义的group-title
   sed -i "s/group-title=.*\,/group-title=\"${ADD_MY_ZIDINGYI_GROUP_TITLE}\"\,/g" ${NEWFILE_2}
   \cp -rp ${NEWFILE_2} ${NEWFILE_2}.bak
+  # ====================  有的软件用tvg-name参数显示频道名称,不适用后面的",CCTV13"显示
+  # 将",CCTV13"和tvg-name中的名称统一
+  SED_CHANGE_TVG_NAME_INFO=""
+  while read info 
+  do
+          if [[ $(echo $info|grep 'tvg-name') ]];then
+             TVG_NAME_INFO=$( echo $info|awk -F "tvg-name=" '{print $2}'|awk '{print "tvg-name="$1}')
+             TVG_NAME_VALUE=$(echo $info|awk -F "tvg-name=" '{print $2}'|awk '{print $1}')
+             DISPLAY_NAME=$(echo $info|awk -F "," '{print $NF}')
+             if [[ ! $(echo ${TVG_NAME_VALUE}|grep -w ${DISPLAY_NAME}) ]];then
+                LINE_NUM=$(echo $info|awk -F ":" '{print $1}')
+                #echo $LINE_NUM
+                #echo $info && sleep 1
+                SED_CHANGE_TVG_NAME_INFO+=" -e ${LINE_NUM}s/${TVG_NAME_INFO}/tvg-name=\"${DISPLAY_NAME}\"/"
+             fi
+          fi
+          echo $SED_DEL_COMMAND_ENV
+  done < <(grep -Evn "^http|^[[:space:]]*$" ${NEWFILE_2})
+  sed  -i ${SED_CHANGE_TVG_NAME_INFO} ${NEWFILE_2}
   # ==================== 重新排序自定义组中央卫节目
   sorting_yw
   # ====================
