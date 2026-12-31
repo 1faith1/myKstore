@@ -654,6 +654,7 @@ custom_yangweishi(){
   \cp -rp ${NEWFILE_2} ${NEWFILE_2}.bak
   # ====================  有的软件用tvg-name参数显示频道名称,不适用后面的",CCTV13"显示
   # 将",CCTV13"和tvg-name中的名称统一
+  echo "处理${NEWFILE_2}文件tvg-name对应值与显示名称不统一问题。。。"
   SED_CHANGE_TVG_NAME_INFO=""
   while read info 
   do
